@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { createInitials } from "../utils/createInitials";
 import { logout } from "../redux/slices/authSlice";
@@ -12,6 +12,7 @@ function Navbar() {
   const dispatch = useDispatch();
   const [openDropdown, setOpenDropdown] = useState(false);
   const dropdownRef = useRef(null);
+  const navigate = useNavigate();
 
   async function handleLogout() {
     try {
@@ -19,11 +20,14 @@ function Navbar() {
       const data = await userLogout();
       if (data.success) {
         dispatch(logout());
+        toast.success(data.message);
+
+        navigate("/login");
       }
       toast.success(data.message);
     } catch (err) {
       console.error(err);
-      toast.error(getErrorMessage);
+      toast.error(getErrorMessage());
     }
   }
 
