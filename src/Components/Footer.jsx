@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Footer() {
   return (
     <footer className="bg-gray-900 text-white">
@@ -12,13 +14,13 @@ function Footer() {
           <p className="text-gray-400">© 2026 Bookify. All rights reserved.</p>
 
           <div className="flex gap-6">
-            <a href="/" className="hover:text-blue-400">
+            <Link to="/" className="hover:text-blue-400">
               Home
-            </a>
+            </Link>
 
-            <a href="/books" className="hover:text-blue-400">
+            <Link to="/books" className="hover:text-blue-400">
               Books
-            </a>
+            </Link>
           </div>
         </div>
       </div>
