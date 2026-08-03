@@ -24,7 +24,6 @@ function Navbar() {
 
         navigate("/login");
       }
-      toast.success(data.message);
     } catch (err) {
       console.error(err);
       toast.error(getErrorMessage());
